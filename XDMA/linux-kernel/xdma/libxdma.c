@@ -1294,7 +1294,11 @@ static u32 engine_service_wb_monitor(struct xdma_engine *engine,
 
 		if (sched_limit != 0) {
 			if ((sched_limit % NUM_POLLS_PER_SCHED) == 0)
-				schedule();
+#if KERNEL_VERSION(6, 2, 0) <=LINUX_VERSION_CODE
+				cond_resched();
+#else
+              			schedule();
+#endif
 		}
 		sched_limit++;
 	}
